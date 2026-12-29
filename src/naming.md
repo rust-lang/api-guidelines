@@ -53,7 +53,7 @@ Conversions should be provided as methods, with names prefixed as follows:
 | Prefix | Cost | Ownership |
 | ------ | ---- | --------- |
 | `as_` | Free | borrowed -\> borrowed |
-| `to_` | Expensive | borrowed -\> borrowed<br>borrowed -\> owned (non-Copy types)<br>owned -\> owned (Copy types) |
+| `to_` | Potentially expensive | borrowed -\> borrowed<br>borrowed -\> owned (non-Copy types)<br>owned -\> owned (Copy types) |
 | `into_` | Variable | owned -\> owned (non-Copy types) |
 
 For example:
@@ -68,6 +68,8 @@ For example:
   `str`, which involves iterating through characters of the string and may
   require memory allocation. The input is a borrowed `&str` and the output is an
   owned `String`.
+- [`u8::to_be_bytes()`] converts a byte to a one-element array. The conversion
+  is cheap. Since `u8` is `Copy`, the caller can still use the original value.
 - [`f64::to_radians()`] converts a floating point quantity from degrees to
   radians. The input is `f64`. Passing a reference `&f64` is not warranted
   because `f64` is cheap to copy. Calling the function `into_radians` would be
@@ -84,6 +86,7 @@ For example:
 [`str::as_bytes()`]: https://doc.rust-lang.org/std/primitive.str.html#method.as_bytes
 [`Path::to_str`]: https://doc.rust-lang.org/std/path/struct.Path.html#method.to_str
 [`str::to_lowercase()`]: https://doc.rust-lang.org/std/primitive.str.html#method.to_lowercase
+[`u8::to_be_bytes()`]: https://doc.rust-lang.org/std/primitive.u8.html#method.to_be_bytes
 [`f64::to_radians()`]: https://doc.rust-lang.org/std/primitive.f64.html#method.to_radians
 [`String::into_bytes()`]: https://doc.rust-lang.org/std/string/struct.String.html#method.into_bytes
 [`BufReader::into_inner()`]: https://doc.rust-lang.org/std/io/struct.BufReader.html#method.into_inner
