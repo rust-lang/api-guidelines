@@ -199,6 +199,12 @@ fn iter_mut(&mut self) -> IterMut  // IterMut implements Iterator<Item = &mut U>
 fn into_iter(self) -> IntoIter     // IntoIter implements Iterator<Item = U>
 ```
 
+Provide the consuming `into_iter` method by implementing [`IntoIterator`].
+A `for` loop uses `IntoIterator::into_iter` to obtain the iterator, so an
+inherent method named `into_iter` alone does not enable `for item in collection`.
+
+[`IntoIterator`]: https://doc.rust-lang.org/std/iter/trait.IntoIterator.html
+
 This guideline applies to data structures that are conceptually homogeneous
 collections. As a counterexample, the `str` type is slice of bytes that are
 guaranteed to be valid UTF-8. This is conceptually more nuanced than a
@@ -221,7 +227,7 @@ string fragments. There would be no clarity to be had by using an
 
 - [`Vec::iter`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.iter)
 - [`Vec::iter_mut`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.iter_mut)
-- [`Vec::into_iter`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.into_iter)
+- [`IntoIterator` for `Vec`](https://doc.rust-lang.org/std/vec/struct.Vec.html#impl-IntoIterator-for-Vec%3CT,+A%3E)
 - [`BTreeMap::iter`](https://doc.rust-lang.org/std/collections/struct.BTreeMap.html#method.iter)
 - [`BTreeMap::iter_mut`](https://doc.rust-lang.org/std/collections/struct.BTreeMap.html#method.iter_mut)
 
