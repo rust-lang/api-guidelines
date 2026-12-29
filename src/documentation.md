@@ -146,30 +146,27 @@ The unsafe [`std::ptr::read`] requires the following of the caller.
 <a id="c-link"></a>
 ## Prose contains hyperlinks to relevant things (C-LINK)
 
-Regular links can be added inline with the usual markdown syntax of
-`[text](url)`. Links to other types can be added by marking them with
-``[`text`]``, then adding the link target in a new line at the end of
-the docstring with ``[`text`]: <target>``, where `<target>` is
-described below.
+Use [intra-doc links] to refer to Rust items. Rustdoc resolves paths in the
+scope of the documented item, so you don't need to know the generated HTML
+file name or the anchor for a method.
 
-Link targets to methods within the same type usually look like this:
-
-```md
-[`serialize_struct`]: #method.serialize_struct
-```
-
-Link targets to other types usually look like this:
+For example, in the documentation for a trait with a `serialize_struct`
+method and `Deserialize` in scope, write:
 
 ```md
-[`Deserialize`]: trait.Deserialize.html
+See [`Self::serialize_struct`] and [`Deserialize`].
 ```
 
-Link targets may also point to a parent or child module:
+Use a path to reach items in other modules. To display different link text,
+put the path in parentheses:
 
 ```md
-[`Value`]: ../enum.Value.html
-[`DeserializeOwned`]: de/trait.DeserializeOwned.html
+Compare [`crate::data::Value`] and [owned deserialization](de::DeserializeOwned).
 ```
+
+For links to external pages, use ordinary Markdown links like `[text](url)`.
+
+[intra-doc links]: https://doc.rust-lang.org/rustdoc/write-documentation/linking-to-items-by-name.html
 
 This guideline is officially recommended by RFC 1574 under the heading ["Link
 all the things"].
