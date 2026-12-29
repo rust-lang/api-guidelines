@@ -151,13 +151,13 @@ only for that purpose.
 
 
 <a id="c-ctor"></a>
-## Constructors are static, inherent methods (C-CTOR)
+## Constructors are inherent associated functions (C-CTOR)
 
 In Rust, "constructors" are just a convention. There are a variety of
 conventions around constructor naming, and the distinctions are often
 subtle.
 
-A constructor in its most basic form is a `new` method with no arguments.
+A constructor in its most basic form is a `new` function with no arguments.
 
 ```rust
 impl<T> Example<T> {
@@ -165,8 +165,9 @@ impl<T> Example<T> {
 }
 ```
 
-Constructors are static (no `self`) inherent methods for the type that they
-construct. Combined with the practice of fully importing type names, this
+Constructors are associated functions defined in an inherent `impl` for the
+type they construct. They have no `self` parameter, so callers can invoke
+them without an existing instance. Combined with fully importing type names, this
 convention leads to informative but concise construction:
 
 ```rust
