@@ -45,7 +45,7 @@
   - [ ] Functions do not take out-parameters ([C-NO-OUT])
   - [ ] Operator overloads are unsurprising ([C-OVERLOAD])
   - [ ] Only smart pointers implement `Deref` and `DerefMut` ([C-DEREF])
-  - [ ] Constructors are static, inherent methods ([C-CTOR])
+  - [ ] Constructors are inherent associated functions ([C-CTOR])
 - **Flexibility** *(crate supports diverse real-world use cases)*
   - [ ] Functions expose intermediate results to avoid duplicate work ([C-INTERMEDIATE])
   - [ ] Caller decides where to copy and place data ([C-CALLER-CONTROL])
