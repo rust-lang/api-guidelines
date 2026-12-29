@@ -45,19 +45,14 @@ error should be a conscious decision that the user needs to make.
 
 A common way of structuring fallible example code is the following. The lines
 beginning with `#` are compiled by `cargo test` when building the example but
-will not appear in user-visible rustdoc.
+will not appear in user-visible rustdoc. The final `Ok` specifies the error
+type so that rustdoc can supply the `main` function.
 
 ```
 /// ```rust
-/// # use std::error::Error;
-/// #
-/// # fn main() -> Result<(), Box<dyn Error>> {
-/// your;
-/// example?;
-/// code;
-/// #
-/// #     Ok(())
-/// # }
+/// let n = "42".parse::<u32>()?;
+/// assert_eq!(n, 42);
+/// # Ok::<(), std::num::ParseIntError>(())
 /// ```
 ```
 
